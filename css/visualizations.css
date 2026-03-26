@@ -1,0 +1,281 @@
+/* ============================================================
+   visualizations.css — Plotly, D3, and custom viz styles
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   Common viz container
+   ---------------------------------------------------------- */
+.viz-container {
+  width: 100%;
+  margin: 0.5rem 0;
+}
+
+/* ----------------------------------------------------------
+   Plotly charts
+   ---------------------------------------------------------- */
+.plotly-chart {
+  width: 100%;
+  height: 480px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* Ensure Plotly respects border radius */
+.plotly-chart .plotly { border-radius: var(--radius-md); }
+
+/* ----------------------------------------------------------
+   Visualization Controls
+   ---------------------------------------------------------- */
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 0;
+  align-items: flex-end;
+}
+
+.viz-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 120px;
+  flex: 1;
+}
+
+.viz-controls label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.viz-controls input[type="range"] {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+  margin: 0;
+  border-radius: 3px;
+}
+
+.viz-controls select {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23868e96' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  padding-right: 2rem;
+}
+.viz-controls select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.viz-controls input[type="text"],
+.viz-controls input[type="number"] {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease;
+  width: 100%;
+}
+.viz-controls input[type="text"]:focus,
+.viz-controls input[type="number"]:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+/* Range value display */
+.range-value {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  min-width: 2.5rem;
+  text-align: right;
+}
+
+.viz-control-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ----------------------------------------------------------
+   Viz Result box
+   ---------------------------------------------------------- */
+.viz-result {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.viz-result-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.viz-result-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+}
+
+.viz-result-detail {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-left: auto;
+}
+
+/* ----------------------------------------------------------
+   Polar SVG container
+   ---------------------------------------------------------- */
+.polar-svg-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 0.5rem 0;
+}
+
+.polar-svg {
+  aspect-ratio: 1 / 1;
+  max-width: 500px;
+  width: 100%;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+/* ----------------------------------------------------------
+   Series convergence viz
+   ---------------------------------------------------------- */
+.series-bars {
+  width: 100%;
+  height: 320px;
+}
+
+.convergence-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+.convergence-indicator.converges {
+  background: color-mix(in srgb, var(--color-success) 12%, transparent);
+  color: var(--color-success);
+}
+.convergence-indicator.diverges {
+  background: color-mix(in srgb, var(--color-danger) 12%, transparent);
+  color: var(--color-danger);
+}
+.convergence-indicator.unknown {
+  background: color-mix(in srgb, var(--color-warning) 12%, transparent);
+  color: var(--color-warning);
+}
+
+/* ----------------------------------------------------------
+   Taylor series viz
+   ---------------------------------------------------------- */
+.taylor-info {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* ----------------------------------------------------------
+   Volume / Riemann tabs
+   ---------------------------------------------------------- */
+.viz-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 1rem;
+}
+
+.viz-tab {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-muted);
+  background: transparent;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  font-family: inherit;
+  margin-bottom: -1px;
+}
+.viz-tab:hover { color: var(--color-text); }
+.viz-tab.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------
+   Dark mode overrides for Plotly (set via JS, but ensure container styles)
+   ---------------------------------------------------------- */
+[data-theme="dark"] .plotly-chart {
+  /* Plotly paper/plot bg colors are controlled in JS viz modules */
+}
+
+[data-theme="dark"] .viz-controls select,
+[data-theme="dark"] .viz-controls input[type="text"],
+[data-theme="dark"] .viz-controls input[type="number"] {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+/* ----------------------------------------------------------
+   Responsive
+   ---------------------------------------------------------- */
+@media (max-width: 600px) {
+  .plotly-chart {
+    height: 320px;
+  }
+
+  .viz-controls {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .viz-control-group {
+    width: 100%;
+  }
+
+  .polar-svg {
+    max-width: 100%;
+  }
+}

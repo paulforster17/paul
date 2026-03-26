@@ -1,0 +1,299 @@
+/* ============================================================
+   main.css — Layout, theme variables, typography, base styles
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   Custom Properties — Light Theme
+   ---------------------------------------------------------- */
+:root {
+  --color-bg:           #f8f9fa;
+  --color-surface:      #ffffff;
+  --color-surface2:     #f1f3f5;
+  --color-primary:      #4263eb;
+  --color-primary-dark: #3451c7;
+  --color-text:         #212529;
+  --color-text-muted:   #868e96;
+  --color-border:       #dee2e6;
+  --color-success:      #2f9e44;
+  --color-warning:      #e67700;
+  --color-danger:       #c92a2a;
+
+  --header-height: 56px;
+  --sidebar-width: 260px;
+
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg: 12px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  --transition-theme: background-color 0.2s ease, color 0.2s ease,
+                      border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ----------------------------------------------------------
+   Dark Theme
+   ---------------------------------------------------------- */
+[data-theme="dark"] {
+  --color-bg:           #0d1117;
+  --color-surface:      #161b22;
+  --color-surface2:     #21262d;
+  --color-primary:      #4d7cfe;
+  --color-primary-dark: #6e9aff;
+  --color-text:         #e6edf3;
+  --color-text-muted:   #8b949e;
+  --color-border:       #30363d;
+  --color-success:      #3fb950;
+  --color-warning:      #d29922;
+  --color-danger:       #f85149;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ----------------------------------------------------------
+   Reset & Base
+   ---------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition: var(--transition-theme);
+  min-height: 100vh;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+a:hover { color: var(--color-primary-dark); text-decoration: underline; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text);
+  transition: color 0.2s ease;
+}
+
+code, pre {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+pre {
+  background: var(--color-surface2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+ul, ol { padding-left: 1.5rem; }
+
+/* ----------------------------------------------------------
+   Header
+   ---------------------------------------------------------- */
+#app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 100;
+  transition: var(--transition-theme);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.header-logo {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ----------------------------------------------------------
+   App Layout — Sidebar + Content Grid
+   ---------------------------------------------------------- */
+.app-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+  padding-top: var(--header-height);
+}
+
+/* ----------------------------------------------------------
+   Sidebar
+   ---------------------------------------------------------- */
+#sidebar {
+  width: var(--sidebar-width);
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  bottom: 0;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  padding: 1rem 0;
+  transition: transform 0.25s ease, var(--transition-theme);
+  z-index: 90;
+
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+#sidebar::-webkit-scrollbar { width: 4px; }
+#sidebar::-webkit-scrollbar-track { background: transparent; }
+#sidebar::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+/* Sidebar overlay — mobile backdrop */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 85;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.sidebar-overlay.active {
+  display: block;
+  opacity: 1;
+}
+
+/* ----------------------------------------------------------
+   Main Content
+   ---------------------------------------------------------- */
+#content {
+  grid-column: 2;
+  padding: 2rem;
+  overflow-y: auto;
+  min-height: calc(100vh - var(--header-height));
+}
+
+.content-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ----------------------------------------------------------
+   Typography helpers
+   ---------------------------------------------------------- */
+.text-muted  { color: var(--color-text-muted); }
+.text-center { text-align: center; }
+.text-sm     { font-size: 0.875rem; }
+.text-xs     { font-size: 0.75rem; }
+.text-lg     { font-size: 1.125rem; }
+
+.mt-0  { margin-top: 0; }
+.mt-1  { margin-top: 0.25rem; }
+.mt-2  { margin-top: 0.5rem; }
+.mt-3  { margin-top: 0.75rem; }
+.mt-4  { margin-top: 1rem; }
+.mt-6  { margin-top: 1.5rem; }
+.mt-8  { margin-top: 2rem; }
+.mb-4  { margin-bottom: 1rem; }
+.mb-6  { margin-bottom: 1.5rem; }
+.mb-8  { margin-bottom: 2rem; }
+
+.gap-2  { gap: 0.5rem; }
+.gap-4  { gap: 1rem; }
+
+.flex        { display: flex; }
+.flex-wrap   { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+/* ----------------------------------------------------------
+   KaTeX overrides
+   ---------------------------------------------------------- */
+.katex-display {
+  overflow-x: auto;
+  padding: 0.5rem 0;
+}
+.katex { font-size: 1.05em; }
+
+/* ----------------------------------------------------------
+   Mobile / Responsive
+   ---------------------------------------------------------- */
+@media (max-width: 768px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  #sidebar {
+    transform: translateX(-100%);
+  }
+
+  #sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  #content {
+    grid-column: 1;
+    padding: 1rem;
+  }
+
+  .header-title span:last-child {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) {
+  #sidebar-toggle {
+    display: none;
+  }
+}
